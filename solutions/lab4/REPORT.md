@@ -31,4 +31,62 @@
 
 Дополнительный диск объёмом 2 ГБ определён как /dev/sdb. На нём создан раздел /dev/sdb1 размером 1 ГБ с файловой системой ext4. Раздел смонтирован в /mnt/disk1. Для проверки работы файловой системы был создан и прочитан тестовый файл.
 
-[Вывод lsblk](https://github.com/lizrd3352/labs_linux/blob/9ca324ae852c3463a5c6d822fd68feef5abdbf9c/solutions/lab4/lsblk.png)
+[Вывод lsblk](https://github.com/lizrd3352/labs_linux/blob/1b20312b824d89b3a6eb7e532ad9d2098e243de8/solutions/lab4/photos/lsblk.png)
+
+[Вывод blockdev](https://github.com/lizrd3352/labs_linux/blob/b791f9af59ee26a43b9a5ae81f8d42528153c210/solutions/lab4/photos/blockdev.png)
+
+[Вывод df -h](https://github.com/lizrd3352/labs_linux/blob/7ba4e7c119a67fa9726a0c623aaa9ccd39603002/solutions/lab4/photos/df%20-h.png)
+
+## Часть 2.
+
+Корневая файловая система располагается на устройстве /dev/sda3.
+
+С помощью tune2fs -l были изучены параметры файловой системы, включая количество блоков, размер блока и количество зарезервированных блоков.
+
+С помощью df -h была получена информация об использовании дискового пространства, а с помощью df -i — информация об использовании inode.
+
+Далее был изменён процент зарезервированных блоков. После изменения количество зарезервированных блоков уменьшилось.
+
+[Вывод корневой фс](https://github.com/lizrd3352/labs_linux/blob/278e1cf18fe4bdf2ef8250875673a91aa4a80a13/solutions/lab4/%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4%20%D0%BA%D0%BE%D1%80%D0%BD%D0%B5%D0%B2%D0%BE%D0%B8%CC%86%20%D1%84%D1%81.png)
+
+[Вывод df -i](https://github.com/lizrd3352/labs_linux/blob/278e1cf18fe4bdf2ef8250875673a91aa4a80a13/solutions/lab4/df%20-i.png)
+
+[Вывод числа зарезервивованных блоков до/после](https://github.com/lizrd3352/labs_linux/blob/278e1cf18fe4bdf2ef8250875673a91aa4a80a13/solutions/lab4/%D1%87%D0%B8%D1%81%D0%BB%D0%BE%20%D0%B7%D0%B0%D1%80%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%B8%D0%B2%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE%D0%B2%20%D0%B4%D0%BE%3A%D0%BF%D0%BE%D1%81%D0%BB%D0%B5.png)
+
+## Часть 3.
+
+В этой части был изменён размер раздела и соответствующей файловой системы.
+
+Сначала была получена информация о разметке диска с помощью fdisk -l. После изменения размера раздела информация была получена повторно.
+
+Для изменения размера файловой системы использовалась утилита resize2fs.
+
+[Вывод fsdisk до](https://github.com/lizrd3352/labs_linux/blob/757c79bec6065e27378b5957f2718d24f9c36ef1/solutions/lab4/fdisk%20%D0%B4%D0%BE.png)
+
+[Вывод fdisk после](https://github.com/lizrd3352/labs_linux/blob/757c79bec6065e27378b5957f2718d24f9c36ef1/solutions/lab4/fdisk%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5.png)
+
+[Вывод resize2fs](https://github.com/lizrd3352/labs_linux/blob/757c79bec6065e27378b5957f2718d24f9c36ef1/solutions/lab4/resize2fs.png)
+
+## Часть 4.
+
+В ходе работы были созданы физические тома PV, группы томов VG и логические тома LV.
+
+Были созданы три логических тома:
+| Логический том | Тип | Размер |
+| ----------- | ----------- | ----------- |
+| lv_linear    | Linear   | 4 ГБ    |
+| lv_stripe    | Striped   | около 4 ГБ |
+| lv_mirror  | RAID1  | 1 ГБ |
+
+Для логических томов были созданы файловые системы ext4 и выполнено монтирование:
+
+- /mnt/vol1;
+- /mnt/vol2;
+- /mnt/vol3.
+
+Размер физического экстента (PE) составил 4 МиБ.
+
+После первоначального создания линейного тома в группу gr01 был добавлен дополнительный физический том. Затем размер lv_linear был увеличен на 1 ГБ с помощью lvextend.
+
+При расширении одновременно была увеличена файловая система.
+
