@@ -65,16 +65,20 @@ docker ps
 ```bash
 docker ps -a
 ```
+[Вывод docker ps со статусом up](https://github.com/lizrd3352/labs_linux/blob/156cc7fd460e6840f14872729553e8258e9d7e5f/solutions/lab5/photos/docker%20ps%20status%20up.png)
 
-**Артефакт:** вставить сохранённые выводы `docker ps` и `docker ps -a` для разных состояний контейнеров.
+[Вывод docker ps -a со статусом created](https://github.com/lizrd3352/labs_linux/blob/156cc7fd460e6840f14872729553e8258e9d7e5f/solutions/lab5/photos/docker%20ps%20-a%20status%20created.png)
+
+[Вывод docker ps -a со статусом exited](https://github.com/lizrd3352/labs_linux/blob/156cc7fd460e6840f14872729553e8258e9d7e5f/solutions/lab5/photos/docker%20ps%20-a%20status%20exited.png)
 
 Для просмотра процессов, работающих внутри контейнера, использовалась команда:
 
 ```bash
 docker top ИМЯ_КОНТЕЙНЕРА
 ```
+[Вывод docker top для web2](https://github.com/lizrd3352/labs_linux/blob/156cc7fd460e6840f14872729553e8258e9d7e5f/solutions/lab5/photos/docker%20top%20web2.png)
 
-**Артефакт:** вставить выводы `docker top` и `ps -ef` для выбранного контейнера.
+[Вывод ps](https://github.com/lizrd3352/labs_linux/blob/bb37ad1981f7912b26b190fe3cd50ed774bd14c9/solutions/lab5/photos/ps.png)
 
 Для выполнения команд внутри уже запущенного контейнера использовалась команда:
 
@@ -100,7 +104,9 @@ docker inspect ИМЯ_КОНТЕЙНЕРА
 
 С помощью `docker inspect` были изучены параметры контейнера, в том числе ограничения ресурсов.
 
-**Артефакт:** вставить вывод `docker stats` и фрагмент `docker inspect` с ограничениями ресурсов.
+[Вывод docker stats](https://github.com/lizrd3352/labs_linux/blob/bb37ad1981f7912b26b190fe3cd50ed774bd14c9/solutions/lab5/photos/docker%20stats.png)
+
+[Вывод docker inspect](https://github.com/lizrd3352/labs_linux/blob/bb37ad1981f7912b26b190fe3cd50ed774bd14c9/solutions/lab5/photos/docker%20inspect.png)
 
 Для получения списка идентификаторов всех контейнеров использовалась команда:
 
@@ -117,7 +123,7 @@ docker rm -f ИДЕНТИФИКАТОР
 *Однострочник:*
 
 ```bash
-[ВСТАВИТЬ ТОЧНЫЙ ОДНОСТРОЧНИК ИЗ ЛАБОРАТОРНОЙ]
+read -rp "Type I AM SURE to delete all containers: " answer; if [ "$answer" = "I AM SURE" ]; then docker ps -aq | xargs -r docker rm -f; else echo "CANCELED"; fi
 ```
 
 В ходе проверки были рассмотрены три ситуации:
@@ -126,7 +132,11 @@ docker rm -f ИДЕНТИФИКАТОР
 2. **Верный ввод:** при вводе точного подтверждения `I AM SURE` выполняется удаление контейнеров.
 3. **Пустой список:** если контейнеров нет, команда не должна приводить к ошибочному удалению или некорректной работе.
 
-**Артефакт:** вставить однострочник и результаты трёх проверок: неверный ввод, верный ввод и пустой список.
+[Вверный ввод однострочника](https://github.com/lizrd3352/labs_linux/blob/bb37ad1981f7912b26b190fe3cd50ed774bd14c9/solutions/lab5/photos/%D0%BE%D0%B4%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%20%D0%B2%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B8%CC%86%20%D0%B2%D0%B2%D0%BE%D0%B4.png)
+
+[Неверный ввод однострочника](https://github.com/lizrd3352/labs_linux/blob/bb37ad1981f7912b26b190fe3cd50ed774bd14c9/solutions/lab5/photos/%D0%BE%D0%B4%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%20%D0%BD%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B8%CC%86%20%D0%B2%D0%B2%D0%BE%D0%B4.png)
+
+[Однострочник, когда контейнеров нет](https://github.com/lizrd3352/labs_linux/blob/bb37ad1981f7912b26b190fe3cd50ed774bd14c9/solutions/lab5/photos/%D0%BE%D0%B4%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%20%D0%BF%D1%83%D1%81%D1%82%D0%BE.png)
 
 ## Вывод по части 2
 
@@ -134,17 +144,11 @@ docker rm -f ИДЕНТИФИКАТОР
 
 Также был разработан и проверен однострочник для массового удаления контейнеров. Запрос подтверждения позволяет защититься от случайного удаления всех контейнеров.
 
-master process имеет два PID, поскольку Docker использует пространства имён PID (PID namespaces). На хостовой системе процесс имеет PID 8857, а внутри контейнера — PID 1. Это один и тот же процесс, но его идентификаторы различаются в зависимости от пространства имён. Процесс виден на хосте, потому что контейнеры используют общее ядро Linux, а хостовое пространство имён видит процессы вложенных пространств имён.
-
 ---
 
 # Часть 3. Изменение файловой системы контейнера, docker diff, docker commit и Dockerfile
 
-## 3.1. Изучение изменений файловой системы
-
-Для эксперимента был создан контейнер `base` на основе образа Ubuntu.
-
-Внутри контейнера была установлена программа `nano`.
+Для эксперимента был создан контейнер `base` на основе образа Ubuntu. Внутри контейнера была установлена программа `nano`.
 
 После установки была выполнена команда:
 
