@@ -27,11 +27,11 @@
 
 В ходе первой части был установлен и настроен Docker Engine. Были изучены версии клиента и сервера, общая информация о Docker и основные параметры системы. Запуск `hello-world` подтвердил, что Docker установлен и работает корректно.
 
-**Артефакт:** вставить сохранённый вывод команды `docker version`.
+[Вывод `docker version`](https://github.com/lizrd3352/labs_linux/blob/134d245a7bb4c8cdbc5c3c7c87e34e0ebfd5231a/solutions/lab5/photos/docker%20version.png)
 
-**Артефакт:** вставить фрагмент вывода `docker system info` с указанными параметрами.
+[Вывод `docker system info`](https://github.com/lizrd3352/labs_linux/blob/8abe311f2466b2f84a476ea4710462ce1f583450/solutions/lab5/photos/docker%20system%20info.png)
 
-**Артефакт:** вставить вывод команды `docker run hello-world`.
+[Вывод `docker run hello-world`](https://github.com/lizrd3352/labs_linux/blob/dc2a5dda0ec7dde021e2f8bc843ffc6de5da30ed/solutions/lab5/photos/hello-world.png)
 
 ---
 
