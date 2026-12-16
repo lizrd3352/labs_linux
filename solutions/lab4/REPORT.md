@@ -281,21 +281,7 @@ lvremove /dev/gr01/snap1
 
 - Запуск без прав root: скрипт отказался выполнять работу из-за недостаточных привилегий.
 
-[Скрипт 1 часть](https://github.com/lizrd3352/labs_linux/blob/32a6850b4a23d24c52fba889c0b4182adfd8f22d/solutions/lab4/photos/script-1.png)
-
-[Скрипт 2 часть](https://github.com/lizrd3352/labs_linux/blob/32a6850b4a23d24c52fba889c0b4182adfd8f22d/solutions/lab4/photos/scipt-2.png)
-
-[Скрипт 3 часть](https://github.com/lizrd3352/labs_linux/blob/32a6850b4a23d24c52fba889c0b4182adfd8f22d/solutions/lab4/photos/script-3.png)
-
-[Скрипт 4 часть](https://github.com/lizrd3352/labs_linux/blob/32a6850b4a23d24c52fba889c0b4182adfd8f22d/solutions/lab4/photos/script-4.png)
-
-[Скрипт 5 часть](https://github.com/lizrd3352/labs_linux/blob/32a6850b4a23d24c52fba889c0b4182adfd8f22d/solutions/lab4/photos/script-5.png)
-
-[Скрипт 6 часть](https://github.com/lizrd3352/labs_linux/blob/32a6850b4a23d24c52fba889c0b4182adfd8f22d/solutions/lab4/photos/script-6.png)
-
-[Скрипт 7 часть](https://github.com/lizrd3352/labs_linux/blob/32a6850b4a23d24c52fba889c0b4182adfd8f22d/solutions/lab4/photos/script-7.png)
-
-[Скрипт 8 часть](https://github.com/lizrd3352/labs_linux/blob/32a6850b4a23d24c52fba889c0b4182adfd8f22d/solutions/lab4/photos/script-8.png)
+[Скрипт](https://github.com/lizrd3352/labs_linux/blob/fa544bc1b35e31e6bc585a752affc8eab0c843cc/solutions/lab4/script_passport_v4.sh)
 
 [Отчет с LVM 1 часть](https://github.com/lizrd3352/labs_linux/blob/32a6850b4a23d24c52fba889c0b4182adfd8f22d/solutions/lab4/photos/%3Aw%20lvm1.png)
 
